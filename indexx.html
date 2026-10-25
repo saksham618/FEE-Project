@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>VENOMIX - Movie Platform</title>
+    <title>VENOMIX - Premium Video Streaming Platform</title>
 
     <link rel="stylesheet" href="stylee.css">
 </head>
@@ -24,75 +24,167 @@
 
             <div class="spinner"></div>
 
-            <p>Loading your entertainment...</p>
+            <p>Loading your cinematic experience...</p>
 
         </div>
 
     </div>
 
 
-    <!-- ================= TOP NAVBAR ================= -->
+    <!-- ================= LIQUID GLASS TOP NAVBAR ================= -->
 
     <header class="topbar">
 
-        <div class="logo">
-            <span>V</span>
+        <div class="topbar-left">
+
+            <a href="#home" class="logo">
+                <span>V</span>ENOMIX
+            </a>
+
+            <nav class="top-nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#trending" class="nav-link">Trending</a>
+                <a href="#top-rated" class="nav-link">Top Rated</a>
+                <a href="#new-releases" class="nav-link">New Releases</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
         </div>
-
-        <nav class="top-nav">
-
-            <a href="#home">Home</a>
-            <a href="#trending">Trending</a>
-            <a href="#top-rated">Top Rated</a>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact Us</a>
-
-        </nav>
 
         <div class="top-actions">
 
+            <!-- Search Bar -->
             <div class="search-box">
-
+                <span>🔍</span>
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Search movies..."
+                    placeholder="Search movies, genres, actors..."
                 >
-
-                <span>🔍</span>
-
             </div>
 
+            <!-- Theme Toggle -->
             <button
                 class="icon-btn"
                 id="themeBtn"
+                type="button"
                 title="Change theme">
                 🌙
             </button>
 
-            <button
-                class="icon-btn"
-                title="Notifications">
-                🔔
-            </button>
+            <!-- Notification Center -->
+            <div class="dropdown-wrapper">
 
+                <button
+                    class="icon-btn"
+                    id="notifBtn"
+                    type="button"
+                    title="Notifications">
+                    🔔
+                    <span class="badge" id="notifBadge">3</span>
+                </button>
+
+                <!-- Notification Dropdown -->
+                <div class="glass-dropdown notif-dropdown" id="notifDropdown">
+
+                    <div class="dropdown-header">
+                        <div class="dropdown-title">
+                            <h3>Notifications</h3>
+                            <span class="unread-tag" id="unreadCount">3 New</span>
+                        </div>
+                        <button type="button" class="text-link-btn" id="markAllReadBtn">
+                            Mark all as read
+                        </button>
+                    </div>
+
+                    <div class="notif-list" id="notifList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <div class="dropdown-footer">
+                        <span class="footer-hint">Streaming alerts & updates</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Profile Menu & Switcher -->
+            <div class="dropdown-wrapper">
+
+                <button
+                    class="profile-btn"
+                    id="profileBtn"
+                    type="button"
+                    title="Profile & Settings">
+                    <div class="profile-avatar" id="navAvatar">🦊</div>
+                    <span class="profile-name" id="navProfileName">Guest</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="glass-dropdown profile-dropdown" id="profileDropdown">
+
+                    <div class="profile-header">
+                        <div class="profile-current-avatar" id="menuCurrentAvatar">🦊</div>
+                        <div class="profile-current-info">
+                            <h4 id="menuProfileName">Alex Hunter</h4>
+                            <p id="menuProfileEmail">alex@venomix.stream</p>
+                            <span class="vip-badge">⭐ VIP PREMIUM</span>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="profile-section-title">
+                        <span>SWITCH PROFILE</span>
+                    </div>
+
+                    <div class="profile-switch-grid" id="profileSwitchGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="profile-links">
+                        <a href="#continue" class="profile-menu-item">
+                            <span>▶️</span> Continue Watching
+                        </a>
+                        <a href="#recommended" class="profile-menu-item">
+                            <span>🎯</span> Recommended for You
+                        </a>
+                        <a href="#about" class="profile-menu-item">
+                            <span>⚙️</span> Platform Settings
+                        </a>
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <button
+                        type="button"
+                        class="menu-logout-btn"
+                        id="logoutBtn">
+                        <span>🚪</span> Log Out
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Login / Signup Fallback Buttons -->
             <button
-                class="login-btn"
-                id="loginBtn">
+                class="auth-action-btn login-btn"
+                id="loginBtn"
+                type="button">
                 Sign In
             </button>
 
             <button
-                class="signup-btn"
-                id="signupBtn">
+                class="auth-action-btn signup-btn"
+                id="signupBtn"
+                type="button">
                 Sign Up
-            </button>
-
-            <button
-                class="logout-btn"
-                id="logoutBtn"
-                style="display:none;">
-                Logout
             </button>
 
         </div>
@@ -100,56 +192,56 @@
     </header>
 
 
-    <!-- ================= SIDEBAR ================= -->
+    <!-- ================= COLLAPSED EXPANDABLE SIDEBAR ================= -->
 
-    <aside class="sidebar">
-
-        <div class="side-logo">
-            <span>V</span>ENOMIX
-        </div>
+    <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-menu">
 
-            <a href="#home">
-                <span>🏠</span>
-                Home
+            <a href="#home" class="sidebar-link active" data-title="Home">
+                <span class="side-icon">🏠</span>
+                <span class="side-text">Home</span>
             </a>
 
-            <a href="#trending">
-                <span>🔥</span>
-                Trending
+            <a href="#trending" class="sidebar-link" data-title="Trending">
+                <span class="side-icon">🔥</span>
+                <span class="side-text">Trending</span>
             </a>
 
-            <a href="#top-rated">
-                <span>⭐</span>
-                Top Rated
+            <a href="#top-rated" class="sidebar-link" data-title="Top Rated">
+                <span class="side-icon">⭐</span>
+                <span class="side-text">Top Rated</span>
             </a>
 
-            <a href="#new-releases">
-                <span>🆕</span>
-                New Releases
+            <a href="#new-releases" class="sidebar-link" data-title="New Releases">
+                <span class="side-icon">🆕</span>
+                <span class="side-text">New Releases</span>
             </a>
 
-            <a href="#recommended">
-                <span>🎯</span>
-                Recommended
+            <a href="#recommended" class="sidebar-link" data-title="Recommended">
+                <span class="side-icon">🎯</span>
+                <span class="side-text">Recommended</span>
             </a>
 
-            <a href="#continue">
-                <span>▶️</span>
-                Continue Watching
+            <a href="#continue" class="sidebar-link" data-title="Continue Watching">
+                <span class="side-icon">▶️</span>
+                <span class="side-text">Continue Watching</span>
             </a>
 
-            <a href="#about">
-                <span>ℹ️</span>
-                About Us
+            <a href="#about" class="sidebar-link" data-title="About Us">
+                <span class="side-icon">ℹ️</span>
+                <span class="side-text">About Us</span>
             </a>
 
-            <a href="#contact">
-                <span>📩</span>
-                Contact Us
+            <a href="#contact" class="sidebar-link" data-title="Contact Us">
+                <span class="side-icon">📩</span>
+                <span class="side-text">Contact Us</span>
             </a>
 
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-status-dot" title="Connected to High-Speed CDN"></div>
         </div>
 
     </aside>
@@ -157,102 +249,96 @@
 
     <!-- ================= MAIN CONTENT ================= -->
 
-    <main>
+    <main id="mainContent">
 
 
-        <!-- ================= HOME ================= -->
+        <!-- ================= THEATRE-STYLE CINEMATIC HERO ================= -->
 
-        <section id="home" class="hero">
+        <section id="home" class="hero-theatre">
 
-            <div class="hero-content">
+            <div class="theatre-stage" id="heroStage">
 
-                <p class="small-title">
-                    WELCOME TO VENOMIX
-                </p>
+                <!-- Dynamic Background Layer -->
+                <div class="theatre-backdrop" id="heroBackdrop"></div>
 
-                <h1>
-                    Entertainment
-                    <span>Reimagined.</span>
-                </h1>
+                <!-- Dark Multi-Layer Gradient Overlays -->
+                <div class="theatre-gradient-left"></div>
+                <div class="theatre-gradient-bottom"></div>
+                <div class="theatre-vignette"></div>
 
-                <p class="hero-description">
-                    Discover amazing movies, explore trending
-                    entertainment and build your personal movie
-                    collection with VENOMIX.
-                </p>
+                <!-- Hero Content Overlay -->
+                <div class="theatre-content">
 
-                <div class="hero-buttons">
+                    <div class="hero-badge-row">
+                        <span class="hero-exclusive-badge" id="heroBadge">🔥 #1 IN TRENDING TODAY</span>
+                        <span class="hero-quality-badge">4K ULTRA HD</span>
+                        <span class="hero-audio-badge">5.1 AUDIO</span>
+                    </div>
 
-                    <button
-                        class="primary-btn"
-                        onclick="scrollToSection('trending')">
-                        Explore Movies
-                    </button>
+                    <h1 class="hero-title" id="heroTitle">
+                        INTERSTELLAR
+                    </h1>
 
-                    <button
-                        class="secondary-btn"
-                        onclick="scrollToSection('about')">
-                        Learn More
-                    </button>
+                    <div class="hero-meta">
+                        <span class="rating-badge" id="heroRating">⭐ 8.7</span>
+                        <span class="meta-item" id="heroYear">2014</span>
+                        <span class="meta-item" id="heroDuration">2h 49m</span>
+                        <span class="genre-pill" id="heroGenre">Sci-Fi</span>
+                        <span class="age-badge">16+</span>
+                    </div>
+
+                    <p class="hero-synopsis" id="heroSynopsis">
+                        When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button
+                            class="hero-btn primary-watch-btn"
+                            id="heroWatchBtn"
+                            type="button">
+                            <span>▶</span> Watch Now
+                        </button>
+
+                        <button
+                            class="hero-btn secondary-list-btn"
+                            id="heroListBtn"
+                            type="button">
+                            <span id="heroListIcon">+</span>
+                            <span id="heroListText">My List</span>
+                        </button>
+
+                        <button
+                            class="hero-btn tertiary-info-btn"
+                            onclick="scrollToSection('trending')"
+                            type="button">
+                            <span>ℹ</span> Explore More
+                        </button>
+
+                    </div>
 
                 </div>
 
-            </div>
+                <!-- Carousel Controls -->
+                <button
+                    class="carousel-nav-btn prev-btn"
+                    id="heroPrevBtn"
+                    type="button"
+                    aria-label="Previous Featured Movie">
+                    ‹
+                </button>
 
+                <button
+                    class="carousel-nav-btn next-btn"
+                    id="heroNextBtn"
+                    type="button"
+                    aria-label="Next Featured Movie">
+                    ›
+                </button>
 
-            <div class="hero-cards">
-
-                <div class="feature-box">
-
-                    <div class="feature-icon">
-                        🎬
-                    </div>
-
-                    <h3>
-                        Huge Collection
-                    </h3>
-
-                    <p>
-                        Discover movies from different
-                        genres and categories.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-box">
-
-                    <div class="feature-icon">
-                        ⭐
-                    </div>
-
-                    <h3>
-                        Top Rated
-                    </h3>
-
-                    <p>
-                        Find highly-rated movies
-                        recommended for you.
-                    </p>
-
-                </div>
-
-
-                <div class="feature-box wide">
-
-                    <div class="feature-icon">
-                        ❤️
-                    </div>
-
-                    <h3>
-                        Personal List
-                    </h3>
-
-                    <p>
-                        Save your favourite movies
-                        in your personal collection.
-                    </p>
-
+                <!-- Carousel Dots Indicator -->
+                <div class="carousel-indicators" id="heroIndicators">
+                    <!-- Populated by JavaScript -->
                 </div>
 
             </div>
@@ -262,297 +348,185 @@
 
         <!-- ================= TRENDING ================= -->
 
-        <section
-            id="trending"
-            class="movie-section">
+        <section id="trending" class="movie-section">
 
             <div class="section-heading">
 
-                <div>
-                    <p class="section-label">
-                        POPULAR NOW
-                    </p>
-
-                    <h2>
-                        Trending Movies
-                    </h2>
+                <div class="section-title-group">
+                    <p class="section-label">POPULAR STREAMING NOW</p>
+                    <h2>Trending Movies</h2>
                 </div>
 
                 <div class="scroll-buttons">
-
-                    <button onclick="scrollMovies('trending-list', -1)">
-                        ‹
-                    </button>
-
-                    <button onclick="scrollMovies('trending-list', 1)">
-                        ›
-                    </button>
-
+                    <button type="button" onclick="scrollMovies('trending-list', -1)" title="Previous">‹</button>
+                    <button type="button" onclick="scrollMovies('trending-list', 1)" title="Next">›</button>
                 </div>
 
             </div>
 
-
-            <div
-                class="movie-list"
-                id="trending-list">
-            </div>
+            <div class="movie-list" id="trending-list"></div>
 
         </section>
 
 
         <!-- ================= TOP RATED ================= -->
 
-        <section
-            id="top-rated"
-            class="movie-section">
+        <section id="top-rated" class="movie-section">
 
             <div class="section-heading">
 
-                <div>
-
-                    <p class="section-label">
-                        BEST OF THE BEST
-                    </p>
-
-                    <h2>
-                        Top Rated
-                    </h2>
-
+                <div class="section-title-group">
+                    <p class="section-label">CRITICALLY ACCLAIMED</p>
+                    <h2>Top Rated Movies</h2>
                 </div>
 
                 <div class="scroll-buttons">
-
-                    <button onclick="scrollMovies('top-rated-list', -1)">
-                        ‹
-                    </button>
-
-                    <button onclick="scrollMovies('top-rated-list', 1)">
-                        ›
-                    </button>
-
+                    <button type="button" onclick="scrollMovies('top-rated-list', -1)" title="Previous">‹</button>
+                    <button type="button" onclick="scrollMovies('top-rated-list', 1)" title="Next">›</button>
                 </div>
 
             </div>
 
-
-            <div
-                class="movie-list"
-                id="top-rated-list">
-            </div>
+            <div class="movie-list" id="top-rated-list"></div>
 
         </section>
 
 
         <!-- ================= NEW RELEASES ================= -->
 
-        <section
-            id="new-releases"
-            class="movie-section">
+        <section id="new-releases" class="movie-section">
 
             <div class="section-heading">
 
-                <div>
-
-                    <p class="section-label">
-                        FRESH FROM THE SCREEN
-                    </p>
-
-                    <h2>
-                        New Releases
-                    </h2>
-
+                <div class="section-title-group">
+                    <p class="section-label">FRESH ON VENOMIX</p>
+                    <h2>New Releases</h2>
                 </div>
 
                 <div class="scroll-buttons">
-
-                    <button onclick="scrollMovies('new-list', -1)">
-                        ‹
-                    </button>
-
-                    <button onclick="scrollMovies('new-list', 1)">
-                        ›
-                    </button>
-
+                    <button type="button" onclick="scrollMovies('new-list', -1)" title="Previous">‹</button>
+                    <button type="button" onclick="scrollMovies('new-list', 1)" title="Next">›</button>
                 </div>
 
             </div>
 
-
-            <div
-                class="movie-list"
-                id="new-list">
-            </div>
+            <div class="movie-list" id="new-list"></div>
 
         </section>
 
 
         <!-- ================= RECOMMENDED ================= -->
 
-        <section
-            id="recommended"
-            class="movie-section">
+        <section id="recommended" class="movie-section">
 
             <div class="section-heading">
 
-                <div>
-
-                    <p class="section-label">
-                        PICKED FOR YOU
-                    </p>
-
-                    <h2>
-                        Recommended
-                    </h2>
-
+                <div class="section-title-group">
+                    <p class="section-label">CURATED FOR YOU</p>
+                    <h2>Recommended For You</h2>
                 </div>
 
                 <div class="scroll-buttons">
-
-                    <button onclick="scrollMovies('recommended-list', -1)">
-                        ‹
-                    </button>
-
-                    <button onclick="scrollMovies('recommended-list', 1)">
-                        ›
-                    </button>
-
+                    <button type="button" onclick="scrollMovies('recommended-list', -1)" title="Previous">‹</button>
+                    <button type="button" onclick="scrollMovies('recommended-list', 1)" title="Next">›</button>
                 </div>
 
             </div>
 
-
-            <div
-                class="movie-list"
-                id="recommended-list">
-            </div>
+            <div class="movie-list" id="recommended-list"></div>
 
         </section>
 
 
         <!-- ================= CONTINUE WATCHING ================= -->
 
-        <section
-            id="continue"
-            class="movie-section">
+        <section id="continue" class="movie-section">
 
             <div class="section-heading">
 
-                <div>
+                <div class="section-title-group">
+                    <p class="section-label">RESUME PLAYBACK</p>
+                    <h2>Continue Watching</h2>
+                </div>
 
-                    <p class="section-label">
-                        PICK UP WHERE YOU LEFT OFF
-                    </p>
-
-                    <h2>
-                        Continue Watching
-                    </h2>
-
+                <div class="scroll-buttons">
+                    <button type="button" onclick="scrollMovies('continue-list', -1)" title="Previous">‹</button>
+                    <button type="button" onclick="scrollMovies('continue-list', 1)" title="Next">›</button>
                 </div>
 
             </div>
 
-
-            <div
-                class="movie-list"
-                id="continue-list">
-            </div>
+            <div class="movie-list" id="continue-list"></div>
 
         </section>
 
 
         <!-- ================= ABOUT ================= -->
 
-        <section
-            id="about"
-            class="about-section">
+        <section id="about" class="about-section">
 
             <div class="about-container">
 
                 <div class="about-content">
 
-                    <p class="section-label">
-                        ABOUT VENOMIX
-                    </p>
+                    <p class="section-label">ABOUT VENOMIX</p>
 
                     <h2>
-                        Entertainment
-                        <span>Reimagined.</span>
+                        Cinema Quality.<br>
+                        <span>Reimagined Anywhere.</span>
                     </h2>
 
                     <p>
-                        VENOMIX is a modern movie discovery
-                        platform designed for movie lovers.
+                        VENOMIX is an ultra-fast, high-definition streaming portal architected for film enthusiasts. Enjoy instant bufferless streaming, curated 4K UHD collections, personalized profiles, and synchronised watchlists.
                     </p>
 
-                    <p>
-                        Our goal is to make discovering,
-                        exploring and managing movies
-                        simple and enjoyable.
-                    </p>
-
-                    <p>
-                        Explore trending movies, discover
-                        highly-rated content, check new
-                        releases and create your own movie list.
-                    </p>
+                    <div class="about-stats-row">
+                        <div class="stat-pill">
+                            <strong>10,000+</strong>
+                            <span>Blockbuster Titles</span>
+                        </div>
+                        <div class="stat-pill">
+                            <strong>4K HDR</strong>
+                            <span>Dolby Atmos Sound</span>
+                        </div>
+                        <div class="stat-pill">
+                            <strong>Multi-Profile</strong>
+                            <span>Family & Kids Safe</span>
+                        </div>
+                    </div>
 
                     <button
-                        class="primary-btn"
+                        class="primary-watch-btn"
                         onclick="scrollToSection('contact')">
-                        Contact Us
+                        Connect With Our Team
                     </button>
 
                 </div>
 
-
                 <div class="about-features">
 
                     <div class="about-card">
-
-                        <span>🎬</span>
-
-                        <h3>
-                            Huge Collection
-                        </h3>
-
-                        <p>
-                            Explore movies across
-                            different genres.
-                        </p>
-
+                        <span class="card-icon">🎬</span>
+                        <h3>Massive Catalogue</h3>
+                        <p>Stream blockbusters, indie films, sci-fi masterpieces, and timeless cinematic classics in stunning clarity.</p>
                     </div>
 
-
                     <div class="about-card">
-
-                        <span>⭐</span>
-
-                        <h3>
-                            Top Rated
-                        </h3>
-
-                        <p>
-                            Find the best-rated
-                            movies.
-                        </p>
-
+                        <span class="card-icon">⭐</span>
+                        <h3>IMDb Verified Ratings</h3>
+                        <p>Discover critically-acclaimed movies with verified ratings and tailored personalized recommendations.</p>
                     </div>
 
+                    <div class="about-card">
+                        <span class="card-icon">⚡</span>
+                        <h3>Instant Ultra HD CDN</h3>
+                        <p>Adaptive bitrate engine delivers crystal-clear 4K streaming without buffering across all devices.</p>
+                    </div>
 
                     <div class="about-card">
-
-                        <span>❤️</span>
-
-                        <h3>
-                            Personal List
-                        </h3>
-
-                        <p>
-                            Keep track of your
-                            favourite movies.
-                        </p>
-
+                        <span class="card-icon">❤️</span>
+                        <h3>Cloud Watchlists</h3>
+                        <p>Save your favorite movies to your profile and pick up exactly where you left off anytime.</p>
                     </div>
 
                 </div>
@@ -564,54 +538,51 @@
 
         <!-- ================= CONTACT ================= -->
 
-        <section
-            id="contact"
-            class="contact-section">
+        <section id="contact" class="contact-section">
 
             <div class="contact-container">
 
                 <div class="contact-info">
 
-                    <p class="section-label">
-                        GET IN TOUCH
-                    </p>
+                    <p class="section-label">GET IN TOUCH</p>
 
                     <h2>
-                        Contact <span>Us.</span>
+                        Contact <span>Support.</span>
                     </h2>
 
                     <p>
-                        Have a question, suggestion or
-                        feedback? Send us a message.
+                        Have a feature suggestion, partnership inquiry, or technical question? Our 24/7 engineering team is here for you.
                     </p>
 
                     <div class="contact-item">
-                        📧
-                        <span>
-                            support@venomix.com
-                        </span>
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <strong>Email Inquiries</strong>
+                            <p>support@venomix.stream</p>
+                        </div>
                     </div>
 
                     <div class="contact-item">
-                        📱
-                        <span>
-                            +91 98765 43210
-                        </span>
+                        <span class="contact-icon">📱</span>
+                        <div>
+                            <strong>Direct Helpline</strong>
+                            <p>+91 (800) VENOMIX-HQ</p>
+                        </div>
                     </div>
 
                     <div class="contact-item">
-                        📍
-                        <span>
-                            India
-                        </span>
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Headquarters</strong>
+                            <p>Streaming Cloud Hub, Bengaluru, India</p>
+                        </div>
                     </div>
 
                 </div>
 
+                <form id="contactForm" class="contact-form glass-card">
 
-                <form
-                    id="contactForm"
-                    class="contact-form">
+                    <h3>Send Us a Message</h3>
 
                     <input
                         type="text"
@@ -629,15 +600,15 @@
 
                     <textarea
                         id="contactMessage"
-                        placeholder="Your Message"
-                        rows="6"
+                        placeholder="How can we assist your streaming experience?"
+                        rows="5"
                         required
                     ></textarea>
 
                     <button
                         type="submit"
-                        class="primary-btn">
-                        Send Message
+                        class="primary-watch-btn full-btn">
+                        Submit Message
                     </button>
 
                 </form>
@@ -651,40 +622,44 @@
 
         <footer>
 
-            <div class="footer-logo">
-                <span>V</span>ENOMIX
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span>V</span>ENOMIX
+                </div>
+                <p>
+                    The Next-Generation Cinematic Streaming Platform.
+                </p>
             </div>
-
-            <p>
-                © 2026 VENOMIX. All Rights Reserved.
-            </p>
 
             <div class="footer-links">
-
                 <a href="#home">Home</a>
-
+                <a href="#trending">Trending</a>
+                <a href="#top-rated">Top Rated</a>
+                <a href="#new-releases">New Releases</a>
                 <a href="#about">About</a>
-
                 <a href="#contact">Contact</a>
-
             </div>
+
+            <p class="copyright">
+                © 2026 VENOMIX Entertainment Inc. All Rights Reserved.
+            </p>
 
         </footer>
 
     </main>
 
 
-    <!-- ================= AUTH MODAL ================= -->
+    <!-- ================= AUTHENTICATION MODAL ================= -->
 
-    <div
-        class="modal"
-        id="authModal">
+    <div class="modal" id="authModal">
 
-        <div class="modal-box">
+        <div class="modal-box glass-card">
 
             <button
+                type="button"
                 class="close-btn"
-                id="closeModal">
+                id="closeModal"
+                aria-label="Close Authentication Modal">
                 ×
             </button>
 
@@ -692,28 +667,22 @@
                 <span>V</span>ENOMIX
             </div>
 
-            <h2 id="modalTitle">
-                Sign In
-            </h2>
+            <h2 id="modalTitle">Create Account</h2>
 
             <p id="modalSubtitle">
-                Welcome back to VENOMIX
+                Join the VENOMIX streaming community to unlock 4K movies & watchlists
             </p>
-
 
             <form id="authForm">
 
-                <div
-                    id="nameField"
-                    style="display:none;">
-
+                <div id="nameField">
                     <input
                         type="text"
                         id="authName"
-                        placeholder="Full Name">
-
+                        placeholder="Your Full Name"
+                        required
+                    >
                 </div>
-
 
                 <input
                     type="email"
@@ -722,36 +691,28 @@
                     required
                 >
 
-
                 <input
                     type="password"
                     id="authPassword"
-                    placeholder="Password"
+                    placeholder="Password (min 6 characters)"
                     required
                 >
 
-
                 <button
                     type="submit"
-                    class="primary-btn full-btn">
-
-                    Sign In
-
+                    class="primary-watch-btn full-btn">
+                    Sign Up
                 </button>
 
             </form>
 
-
             <p class="switch-auth">
-
-                <span id="switchText">
-                    Don't have an account?
-                </span>
-
-                <button id="switchAuth">
-                    Sign Up
+                <span id="switchText">Already have an account?</span>
+                <button
+                    type="button"
+                    id="switchAuth">
+                    Sign In
                 </button>
-
             </p>
 
         </div>
